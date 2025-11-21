@@ -1,0 +1,28 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Attendance System</title>
+</head>
+<body>
+  <h1 th:text="${message}">Attendance System</h1>
+
+  <h2>Add Student</h2>
+  <form action="/students" method="post">
+    Roll Number: <input name="rollNumber"/><br/>
+    Name: <input name="name"/><br/>
+    <button type="submit">Add</button>
+  </form>
+
+  <h2>Mark Attendance</h2>
+  <form action="/mark" method="post">
+    Roll Number: <input name="rollNumber"/><br/>
+    Present: <select name="present"><option value="true">Yes</option><option value="false">No</option></select><br/>
+    <button type="submit">Mark</button>
+  </form>
+
+  <div th:if="${success}">
+    <p th:text="${success}"></p>
+  </div>
+</body>
+</html>

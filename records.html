@@ -1,0 +1,15 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Records</title></head>
+<body>
+  <h1>Attendance Records</h1>
+  <table>
+    <tr><th>Student</th><th>Present</th><th>Time</th></tr>
+    <tr th:each="r : ${records}">
+      <td th:text="${r.student.name}">Name</td>
+      <td th:text="${r.present}">true</td>
+      <td th:text="${#temporals.format(r.attendedOn, 'yyyy-MM-dd HH:mm:ss')}">time</td>
+    </tr>
+  </table>
+</body>
+</html>
